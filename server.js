@@ -9,7 +9,17 @@ app.get('/hello', (req, res) => {    //res = ตอบกลับ
     res.send('สวัสดี'); //res.send = ส่งข้อความ
 });
 
-    app.get('/api/readings', async (req, res) => {
+    //AUthen
+    function checkApiKey(req, res, next){
+        const key = req.headers['x-api-key'];
+        if (key === process.env.API_KEY){
+            next();
+        } else {
+            res.status(401).json({message:'รหัสผ่านไม่ถูกต้อง'})
+        }
+    }
+
+    app.get('/api/readings', checkApiKey, async (req, res) => {
         const limit = req.query.limit || 20; //|| = หรือ
 
         try{

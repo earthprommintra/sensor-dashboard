@@ -16,7 +16,9 @@
         let chart; //ตัวแปรเก็บกราฟ
 
         async function loadData() {
-            const response = await fetch('/api/readings?limit=5'); //ให้ไปเอาข้อมูลจากURLที่กำหนด
+            const response = await fetch('/api/readings?limit=5',
+                {headers:{'x-api-key': 'iot-dashboard-secret-2026'}} //ที่ต้องใส่''เพราะเป็น stringส่วนข้างหน้าเพราะมี - ไม่งั้นมันจะลบและerror
+            ); //ให้ไปเอาข้อมูลจากURLที่กำหนด
             const readings = await response.json(); //แปลงคำตอบให้เป็น object/array
             console.log(readings)
             
